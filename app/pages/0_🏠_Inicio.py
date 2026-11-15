@@ -56,7 +56,7 @@ st.markdown(
 | 📊 **Indicadores de Sustentabilidade** | KPIs e gráficos da base de amostra e dos produtos reais do Open Pet Food Facts |
 | 📰 **Notícias & NLP** | Nuvem de palavras, estatísticas de texto e notícias (com descrição coletada via Selenium) |
 | 🔌 **API PetVerde (FastAPI)** | Consulta (GET) e cadastro (POST) de dados através da API REST do projeto |
-| 🤖 **Preparação para LLMs** | Corpus de textos fatiado, busca de contexto e prompts prontos para a próxima etapa |
+| 🤖 **Assistente IA (LLM local)** | Resumo, sentimento, perguntas e respostas e relatório com um LLM da HuggingFace rodando na própria máquina (TP4) |
     """
 )
 

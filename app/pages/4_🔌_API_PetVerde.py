@@ -161,5 +161,5 @@ with aba_noticias:
         st.error(f"HTTP {codigo}: {corpo}")
 
 st.divider()
-st.caption("As rotas do corpus para LLM (`GET /corpus` e `GET /corpus/busca`) são usadas na página "
-           "🤖 Preparação para LLMs. Documentação completa das rotas: `Code/Deployment/README.md`.")
+st.caption("As rotas do corpus para LLM (`GET /corpus` e `GET /corpus/busca`) e a rota de IA (`POST /processar_texto`) são usadas na página "
+           "🤖 Assistente IA. Documentação completa das rotas: `Code/Deployment/README.md`.")

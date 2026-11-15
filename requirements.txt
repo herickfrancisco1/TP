@@ -18,3 +18,10 @@ uvicorn[standard]>=0.29
 # Testes
 pytest>=8.0
 httpx>=0.27
+# IA - LLM local (TP4)
+# Com GPU NVIDIA, instale antes o PyTorch com CUDA:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# Sem GPU, o "pip install -r requirements.txt" instala a versão de CPU.
+torch>=2.4
+transformers>=4.45
+accelerate>=0.33

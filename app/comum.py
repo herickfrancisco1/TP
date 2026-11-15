@@ -74,10 +74,15 @@ def formatar_numero(valor: float, casas: int = 0) -> str:
 # ---------------------------------------------------------------------------
 # Cliente da API FastAPI
 # ---------------------------------------------------------------------------
-def chamar_api(metodo: str, rota: str, **kwargs) -> tuple[bool, object, int | None]:
-    """Faz a requisição e devolve (sucesso, dados_ou_mensagem, status_http)."""
+def chamar_api(metodo: str, rota: str, timeout: float = 5, **kwargs) -> tuple[bool, object, int | None]:
+    """Faz a requisição e devolve (sucesso, dados_ou_mensagem, status_http).
+
+    Rotas do LLM (/processar_texto) precisam de um `timeout` maior que o padrão.
+    """
     try:
-        resposta = requests.request(metodo, f"{API_URL}{rota}", timeout=5, **kwargs)
+        resposta = requests.request(metodo, f"{API_URL}{rota}", timeout=timeout, **kwargs)
+    except requests.Timeout:
+        return False, f"A API em {API_URL} não respondeu em {timeout:.0f} s.", None
     except requests.RequestException:
         return False, f"Não foi possível conectar à API em {API_URL}.", None
     try:

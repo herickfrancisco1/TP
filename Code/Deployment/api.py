@@ -1,5 +1,5 @@
 """
-PetVerde - API REST com FastAPI (TP3)
+PetVerde - API REST com FastAPI (TP3 + TP4)
 
 Expõe os dados do PetVerde (produtos, indicadores, notícias e o corpus de
 textos preparado para LLMs) por meio de rotas HTTP. A aplicação Streamlit
@@ -12,20 +12,56 @@ Documentação interativa gerada automaticamente pelo FastAPI:
     http://127.0.0.1:8000/docs   (Swagger UI)
     http://127.0.0.1:8000/redoc  (ReDoc)
 
+TP4: a rota POST /processar_texto usa um LLM da HuggingFace executado
+localmente (Code/Modeling/llm_local.py). O modelo é carregado em segundo
+plano quando a API sobe; acompanhe em GET /llm/status.
+
 Detalhes de cada rota em Code/Deployment/README.md.
 """
 
+import os
 import pathlib
 import sys
-from typing import Literal, Optional
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from typing import Annotated, Any, Literal, Optional, Union
 
-from fastapi import FastAPI, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-# Permite importar dados_petverde tanto com
-# "uvicorn Code.Deployment.api:app" quanto com "uvicorn api:app" dentro da pasta.
+# Permite importar os módulos tanto com "uvicorn Code.Deployment.api:app"
+# quanto com "uvicorn api:app" dentro da pasta.
+_RAIZ = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(_RAIZ / "Code" / "Modeling"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import dados_petverde as dados  # noqa: E402
+import llm_local  # noqa: E402
+import tarefas_llm  # noqa: E402
+
+# Textos maiores que isso são recusados com 413 (o modelo tem janela de contexto
+# limitada e textos enormes deixam a geração lenta demais na CPU).
+LIMITE_CARACTERES = int(os.environ.get("PETVERDE_LLM_MAX_CARACTERES", 6000))
+
+# Um único serviço (e um único modelo em memória) para toda a API.
+servico_llm = llm_local.ServicoLLM()
+
+
+def obter_servico_llm() -> llm_local.ServicoLLM:
+    """Dependência do FastAPI: nos testes é trocada por um modelo falso."""
+    return servico_llm
+
+
+@asynccontextmanager
+async def ciclo_de_vida(_app: FastAPI):
+    # Carrega o modelo em segundo plano: a API já responde enquanto os pesos
+    # são lidos (ou baixados na primeira vez). Até lá, /processar_texto dá 503.
+    if os.environ.get("PETVERDE_LLM_CARREGAR", "1") != "0":
+        servico_llm.carregar_em_segundo_plano()
+    yield
 
 DESCRICAO = """
 API de dados do **PetVerde** — consumo consciente no mercado pet (ODS 12 e ODS 15).
@@ -34,6 +70,11 @@ API de dados do **PetVerde** — consumo consciente no mercado pet (ODS 12 e ODS
 * **Indicadores**: estatísticas agregadas de sustentabilidade por categoria.
 * **Notícias**: manchetes coletadas por scraping (Beautiful Soup + Selenium).
 * **Corpus LLM**: textos já fatiados e prontos para resumos, sentimento e perguntas e respostas.
+* **IA (LLM local)**: `POST /processar_texto` faz resumo, sentimento, perguntas e respostas (RAG) e
+  relatório com um modelo da HuggingFace rodando na própria máquina, sem nuvem.
+
+Todos os erros seguem o mesmo formato (`ErroAPI`): `erro` (código curto), `mensagem`, `dica`
+e `detail` (mantido por compatibilidade).
 """
 
 TAGS = [
@@ -42,13 +83,15 @@ TAGS = [
     {"name": "Indicadores", "description": "Estatísticas de sustentabilidade."},
     {"name": "Notícias", "description": "Notícias coletadas via web scraping."},
     {"name": "Corpus LLM", "description": "Textos preparados para a etapa de IA (LLMs)."},
+    {"name": "IA (LLM local)", "description": "Processamento de texto com um LLM da HuggingFace rodando localmente."},
 ]
 
 app = FastAPI(
     title="PetVerde API",
     description=DESCRICAO,
-    version="3.0.0",
+    version="4.0.0",
     openapi_tags=TAGS,
+    lifespan=ciclo_de_vida,
 )
 
 Categoria = Literal["Ração", "Petisco", "Higiene", "Acessório", "Brinquedo"]
@@ -108,7 +151,7 @@ def raiz():
         "versao": app.version,
         "documentacao": {"swagger": "/docs", "redoc": "/redoc"},
         "rotas": ["/saude", "/produtos", "/produtos/{id_produto}", "/estatisticas", "/noticias",
-                  "/corpus", "/corpus/busca"],
+                  "/corpus", "/corpus/busca", "/llm/status", "/llm/carregar", "/processar_texto"],
     }
 
 
@@ -123,6 +166,7 @@ def saude():
             "noticias_detalhadas_selenium": dados.ARQ_NOTICIAS_DETALHADAS.exists(),
             "corpus_llm": dados.ARQ_CORPUS.exists(),
         },
+        "llm": servico_llm.estado.value,
     }
 
 
@@ -208,3 +252,318 @@ def buscar_corpus(
     """Recupera os `k` trechos mais relevantes para uma pergunta. É o primeiro passo de um
     sistema de Perguntas e Respostas com LLM (RAG), a ser concluído na próxima etapa."""
     return {"pergunta": q, "trechos": dados.buscar_trechos(q, k, fonte)}
+
+
+# ===========================================================================
+# TP4 — Tratamento padronizado de erros
+# ===========================================================================
+class ErroAPI(BaseModel):
+    """Formato único de erro devolvido por todas as rotas."""
+    erro: str = Field(..., description="Código curto e estável do erro", examples=["modelo_indisponivel"])
+    mensagem: str = Field(..., description="Explicação legível para o usuário")
+    dica: Optional[str] = Field(None, description="O que fazer para resolver")
+    detalhes: Optional[Any] = Field(None, description="Informações extras (ex.: campos inválidos)")
+    detail: Any = Field(..., description="Igual a `mensagem`; mantido por compatibilidade com o FastAPI")
+
+
+CODIGOS_PADRAO = {
+    400: "requisicao_invalida", 404: "nao_encontrado", 405: "metodo_nao_permitido",
+    413: "texto_muito_longo", 422: "entrada_invalida", 500: "erro_interno",
+    502: "saida_invalida_do_modelo", 503: "servico_indisponivel", 504: "tempo_esgotado",
+}
+
+
+def erro_http(status_code: int, erro: str, mensagem: str, dica: Optional[str] = None,
+              detalhes: Any = None, headers: Optional[dict] = None) -> HTTPException:
+    return HTTPException(status_code=status_code, headers=headers,
+                         detail={"erro": erro, "mensagem": mensagem, "dica": dica, "detalhes": detalhes})
+
+
+def _corpo_erro(status_code: int, detail: Any) -> dict:
+    if isinstance(detail, dict) and "mensagem" in detail:
+        corpo = dict(detail)
+    else:
+        corpo = {"erro": CODIGOS_PADRAO.get(status_code, "erro_http"), "mensagem": str(detail),
+                 "dica": None, "detalhes": None}
+    corpo["detail"] = corpo["mensagem"]
+    return jsonable_encoder(corpo)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def tratar_http(_request: Request, exc: StarletteHTTPException):
+    return JSONResponse(_corpo_erro(exc.status_code, exc.detail), status_code=exc.status_code,
+                        headers=getattr(exc, "headers", None))
+
+
+@app.exception_handler(RequestValidationError)
+async def tratar_validacao(_request: Request, exc: RequestValidationError):
+    campos = [
+        {"campo": ".".join(str(p) for p in e["loc"] if p != "body"),
+         "problema": e["msg"].removeprefix("Value error, ")}
+        for e in exc.errors()
+    ]
+    resumo = "; ".join(f"{c['campo'] or 'corpo'}: {c['problema']}" for c in campos)
+    corpo = {"erro": "entrada_invalida", "mensagem": f"Dados de entrada inválidos — {resumo}",
+             "dica": "Confira os campos e tipos na documentação em /docs.", "detalhes": campos}
+    corpo["detail"] = corpo["mensagem"]
+    return JSONResponse(jsonable_encoder(corpo), status_code=422)
+
+
+@app.exception_handler(Exception)
+async def tratar_inesperado(_request: Request, exc: Exception):
+    corpo = {"erro": "erro_interno", "mensagem": "Erro inesperado no servidor.",
+             "dica": "Tente novamente; se persistir, verifique o terminal da API.",
+             "detalhes": type(exc).__name__}
+    corpo["detail"] = corpo["mensagem"]
+    return JSONResponse(corpo, status_code=500)
+
+
+# ===========================================================================
+# TP4 — Modelos de entrada e de resposta da rota /processar_texto
+# ===========================================================================
+TipoAnalise = Literal["resumo", "sentimento", "pergunta", "relatorio"]
+
+
+class ProcessarTextoEntrada(BaseModel):
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        json_schema_extra={"examples": [
+            {"tipo": "sentimento", "texto": "Número de animais abandonados no Brasil segue alarmante"},
+            {"tipo": "resumo", "n_topicos": 3, "texto": "Consumo sustentável é um comportamento que incorpora "
+             "o fato de que os recursos são limitados ..."},
+            {"tipo": "pergunta", "texto": "Qual é o problema do abandono de animais no Brasil?", "k": 3},
+            {"tipo": "relatorio"},
+        ]},
+    )
+
+    tipo: TipoAnalise = Field(..., description="resumo | sentimento | pergunta | relatorio")
+    texto: Optional[str] = Field(
+        None, min_length=3,
+        description="Texto a processar. Em `pergunta` é a pergunta do usuário. Opcional em `relatorio` "
+                    f"(vira um foco extra). Máximo de {LIMITE_CARACTERES} caracteres (acima disso: 413).",
+    )
+    n_topicos: int = Field(5, ge=3, le=7, description="Só para `resumo`: quantidade de tópicos")
+    k: int = Field(3, ge=1, le=6, description="Só para `pergunta`: trechos de contexto recuperados do corpus")
+    fonte: Optional[FonteCorpus] = Field(None, description="Só para `pergunta`: restringe a busca a uma fonte")
+    max_novos_tokens: Optional[int] = Field(None, ge=16, le=1024,
+                                            description="Limite de tokens gerados (padrão depende do tipo)")
+
+    @model_validator(mode="after")
+    def exigir_texto(self):
+        if self.tipo != "relatorio" and not self.texto:
+            raise ValueError(f"o campo 'texto' é obrigatório quando tipo = '{self.tipo}'")
+        return self
+
+
+class ResultadoResumo(BaseModel):
+    tipo: Literal["resumo"] = "resumo"
+    topicos: list[str] = Field(..., description="Tópicos extraídos da resposta do modelo")
+
+
+class ResultadoSentimento(BaseModel):
+    tipo: Literal["sentimento"] = "sentimento"
+    sentimento: Literal["positivo", "negativo", "neutro"]
+    justificativa: str
+    formato_saida: Literal["json", "texto"] = Field(
+        ..., description="'json' se o modelo seguiu o formato pedido; 'texto' se o rótulo foi lido do texto livre")
+
+
+class TrechoContexto(BaseModel):
+    id: str
+    fonte: str
+    titulo: str
+    pontuacao: int
+
+
+class ResultadoPergunta(BaseModel):
+    tipo: Literal["pergunta"] = "pergunta"
+    resposta: str
+    fontes_citadas: list[str] = Field(..., description="Ids dos trechos que o modelo citou entre colchetes")
+    contexto: list[TrechoContexto] = Field(..., description="Trechos recuperados do corpus e enviados ao modelo")
+    contexto_encontrado: bool
+
+
+class ResultadoRelatorio(BaseModel):
+    tipo: Literal["relatorio"] = "relatorio"
+    paragrafos: list[str]
+    indicadores_usados: dict
+
+
+Resultado = Annotated[
+    Union[ResultadoResumo, ResultadoSentimento, ResultadoPergunta, ResultadoRelatorio],
+    Field(discriminator="tipo"),
+]
+
+
+class InfoModelo(BaseModel):
+    nome: str
+    dispositivo: Optional[str]
+    execucao: Literal["local"] = "local"
+
+
+class Metricas(BaseModel):
+    tokens_entrada: int
+    tokens_gerados: int
+    tempo_segundos: float
+    truncado: bool = Field(..., description="true se a resposta parou por atingir max_novos_tokens")
+
+
+class ProcessarTextoResposta(BaseModel):
+    tipo_analise: TipoAnalise
+    descricao: str
+    texto_entrada: Optional[str]
+    texto_gerado: str = Field(..., description="Saída bruta do modelo (antes da interpretação)")
+    resultado: Resultado
+    modelo: InfoModelo
+    metricas: Metricas
+    processado_em: datetime
+
+
+class StatusLLM(BaseModel):
+    modelo: str
+    estado: Literal["nao_carregado", "carregando", "pronto", "erro"]
+    dispositivo: Optional[str]
+    tempo_carregamento_s: Optional[float]
+    memoria_gpu_mb: Optional[float]
+    timeout_s: float
+    ocupado: bool
+    erro: Optional[str]
+
+
+RESPOSTAS_ERRO = {
+    413: {"model": ErroAPI, "description": "Texto maior que o limite"},
+    422: {"model": ErroAPI, "description": "Entrada inválida"},
+    502: {"model": ErroAPI, "description": "O modelo respondeu fora do formato esperado"},
+    503: {"model": ErroAPI, "description": "Modelo não carregado, carregando ou ocupado"},
+    504: {"model": ErroAPI, "description": "A geração passou do tempo limite"},
+    500: {"model": ErroAPI, "description": "Falha inesperada na geração"},
+}
+
+
+# ===========================================================================
+# TP4 — Rotas de IA
+# ===========================================================================
+@app.get("/llm/status", tags=["IA (LLM local)"], response_model=StatusLLM, summary="Estado do modelo local")
+def status_llm(servico: llm_local.ServicoLLM = Depends(obter_servico_llm)):
+    """Mostra qual modelo está configurado, se já carregou, em que dispositivo (GPU/CPU)
+    e quanto tempo levou. Útil para saber quando `/processar_texto` fica disponível."""
+    return servico.status()
+
+
+@app.post("/llm/carregar", tags=["IA (LLM local)"], response_model=StatusLLM,
+          status_code=status.HTTP_202_ACCEPTED, summary="Carregar (ou recarregar após erro) o modelo")
+def carregar_llm(servico: llm_local.ServicoLLM = Depends(obter_servico_llm)):
+    """Dispara o carregamento em segundo plano. Use quando a API foi iniciada com
+    `PETVERDE_LLM_CARREGAR=0` ou para tentar de novo depois de uma falha."""
+    if servico.estado in (llm_local.EstadoModelo.NAO_CARREGADO, llm_local.EstadoModelo.ERRO):
+        servico.estado = llm_local.EstadoModelo.NAO_CARREGADO
+        servico.carregar_em_segundo_plano()
+    return servico.status()
+
+
+@app.post("/processar_texto", tags=["IA (LLM local)"], response_model=ProcessarTextoResposta,
+          responses=RESPOSTAS_ERRO, summary="Processar texto com o LLM local")
+def processar_texto(entrada: ProcessarTextoEntrada,
+                    servico: llm_local.ServicoLLM = Depends(obter_servico_llm)):
+    """Recebe um texto e devolve o processamento feito pelo LLM local:
+
+    * **resumo** — resume o texto em `n_topicos` tópicos;
+    * **sentimento** — classifica como positivo, negativo ou neutro, com justificativa;
+    * **pergunta** — busca `k` trechos no corpus (`/corpus/busca`) e responde citando as fontes;
+    * **relatorio** — escreve um relatório a partir de `/estatisticas` (`texto` é um foco opcional).
+
+    Erros: 413 texto longo, 422 entrada inválida, 503 modelo indisponível/ocupado,
+    504 tempo esgotado, 502 saída fora do formato, 500 falha na geração.
+    """
+    if entrada.texto and len(entrada.texto) > LIMITE_CARACTERES:
+        raise erro_http(
+            413, "texto_muito_longo",
+            f"O texto tem {len(entrada.texto)} caracteres; o limite é {LIMITE_CARACTERES}.",
+            dica="Divida o texto em partes menores (ex.: os trechos de /corpus) e envie uma por vez.",
+            detalhes={"caracteres": len(entrada.texto), "limite": LIMITE_CARACTERES},
+        )
+    if not servico.pronto:
+        raise erro_http(
+            503, "modelo_indisponivel", servico.mensagem_indisponivel(),
+            dica="Acompanhe GET /llm/status; quando o estado for 'pronto', repita a requisição.",
+            detalhes=servico.status(), headers={"Retry-After": "30"},
+        )
+
+    tipo = entrada.tipo
+    trechos: list[dict] = []
+    indicadores: dict = {}
+    if tipo == "resumo":
+        prompt = tarefas_llm.prompt_resumo(entrada.texto, entrada.n_topicos)
+    elif tipo == "sentimento":
+        prompt = tarefas_llm.prompt_sentimento(entrada.texto)
+    elif tipo == "pergunta":
+        trechos = dados.buscar_trechos(entrada.texto, entrada.k, entrada.fonte)
+        prompt = tarefas_llm.prompt_pergunta(entrada.texto, trechos) if trechos else ""
+    else:
+        indicadores = dados.estatisticas_produtos()
+        if not indicadores.get("total_produtos"):
+            raise erro_http(503, "dados_indisponiveis", "Não há produtos para gerar o relatório.",
+                            dica="Rode Code/DataPreparation/prepare_data.py para gerar Data/Processed.")
+        prompt = tarefas_llm.prompt_relatorio(indicadores, entrada.texto)
+
+    if tipo == "pergunta" and not trechos:
+        # Sem contexto o modelo inventaria a resposta; melhor dizer que não sabe.
+        geracao = llm_local.Geracao("Não encontrei no corpus do PetVerde informações sobre essa pergunta.",
+                                    0, 0, 0.0, False)
+    else:
+        try:
+            geracao = servico.gerar(
+                tarefas_llm.montar_mensagens(prompt),
+                max_novos_tokens=entrada.max_novos_tokens or tarefas_llm.MAX_TOKENS_PADRAO[tipo],
+            )
+        except llm_local.ModeloIndisponivel as e:
+            raise erro_http(503, "modelo_indisponivel", str(e), headers={"Retry-After": "30"}) from e
+        except llm_local.ModeloOcupado as e:
+            raise erro_http(503, "modelo_ocupado", str(e), dica="Aguarde a requisição atual terminar.",
+                            headers={"Retry-After": "10"}) from e
+        except llm_local.TempoEsgotado as e:
+            raise erro_http(504, "tempo_esgotado", str(e),
+                            dica="Envie um texto menor, reduza max_novos_tokens ou aumente PETVERDE_LLM_TIMEOUT.") from e
+        except llm_local.FalhaGeracao as e:
+            raise erro_http(500, "falha_na_geracao", str(e),
+                            dica="Veja o terminal da API; se for falta de memória, use um texto menor.") from e
+
+    try:
+        if tipo == "resumo":
+            topicos = tarefas_llm.extrair_topicos(geracao.texto)
+            if not topicos:
+                raise tarefas_llm.SaidaInvalida("O modelo devolveu um resumo vazio.", geracao.texto)
+            resultado = ResultadoResumo(topicos=topicos[: entrada.n_topicos])
+        elif tipo == "sentimento":
+            s = tarefas_llm.extrair_sentimento(geracao.texto)
+            resultado = ResultadoSentimento(sentimento=s["sentimento"], justificativa=s["justificativa"],
+                                            formato_saida=s["formato"])
+        elif tipo == "pergunta":
+            resultado = ResultadoPergunta(
+                resposta=geracao.texto,
+                fontes_citadas=tarefas_llm.extrair_citacoes(geracao.texto, {t["id"] for t in trechos}),
+                contexto=[TrechoContexto(id=t["id"], fonte=t["fonte"], titulo=t.get("titulo", ""),
+                                         pontuacao=t["pontuacao"]) for t in trechos],
+                contexto_encontrado=bool(trechos),
+            )
+        else:
+            paragrafos = tarefas_llm.extrair_paragrafos(geracao.texto)
+            if not paragrafos:
+                raise tarefas_llm.SaidaInvalida("O modelo devolveu um relatório vazio.", geracao.texto)
+            resultado = ResultadoRelatorio(paragrafos=paragrafos, indicadores_usados=indicadores)
+    except tarefas_llm.SaidaInvalida as e:
+        raise erro_http(502, "saida_invalida_do_modelo", str(e),
+                        dica="Tente novamente ou reformule o texto. A saída bruta está em 'detalhes'.",
+                        detalhes={"saida_bruta": e.saida_bruta[:1000]}) from e
+
+    return ProcessarTextoResposta(
+        tipo_analise=tipo,
+        descricao=tarefas_llm.TIPOS[tipo],
+        texto_entrada=entrada.texto,
+        texto_gerado=geracao.texto,
+        resultado=resultado,
+        modelo=InfoModelo(nome=servico.nome_modelo, dispositivo=servico.dispositivo),
+        metricas=Metricas(tokens_entrada=geracao.tokens_prompt, tokens_gerados=geracao.tokens_gerados,
+                          tempo_segundos=geracao.tempo_segundos, truncado=geracao.truncado),
+        processado_em=datetime.now(timezone.utc),
+    )

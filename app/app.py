@@ -1,5 +1,5 @@
 """
-PetVerde - Ponto de entrada da aplicação Streamlit (TP3).
+PetVerde - Ponto de entrada da aplicação Streamlit (TP3 + TP4).
 
 Define o menu de navegação com várias páginas (st.navigation), agrupadas em
 seções. Cada página fica em um arquivo próprio dentro de app/pages/.
@@ -38,7 +38,7 @@ paginas = {
                 url_path="api"),
     ],
     "Inteligência Artificial": [
-        st.Page("pages/5_🤖_Preparacao_IA.py", title="Preparação para LLMs", icon="🤖",
+        st.Page("pages/5_🤖_Assistente_IA.py", title="Assistente IA (LLM local)", icon="🤖",
                 url_path="ia"),
     ],
 }
@@ -46,7 +46,7 @@ paginas = {
 navegacao = st.navigation(paginas)
 
 with st.sidebar:
-    st.caption("🐾 **PetVerde** · TP3 · Projeto de Bloco")
+    st.caption("🐾 **PetVerde** · TP4 · Projeto de Bloco")
     st.caption(f"[Agenda 2030 - ODS]({AGENDA_2030_URL}) · "
                f"[Open Pet Food Facts]({OPEN_PET_FOOD_FACTS_URL}) · "
                f"[Repositório]({REPOSITORIO_URL})")

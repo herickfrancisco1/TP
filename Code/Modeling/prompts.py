@@ -31,8 +31,16 @@ TEMPLATES = {
         "nome": "Classificação de sentimento",
         "descricao": "Classifica manchetes/notícias como positiva, negativa ou neutra.",
         "template": (
-            "Classifique o sentimento da notícia abaixo em relação ao bem-estar animal e à "
-            "sustentabilidade no mercado pet. Responda APENAS com um JSON no formato "
+            "Classifique o sentimento da notícia abaixo do ponto de vista do bem-estar animal e do "
+            "consumo consciente no mercado pet, usando estes critérios:\n"
+            "- positivo: fatos bons para os animais ou para a sustentabilidade (adoção, campanhas, "
+            "vacinação, castração, proteção animal, produtos e práticas sustentáveis, crescimento do setor "
+            "sustentável);\n"
+            "- negativo: problemas (abandono, maus-tratos, morte ou ferimento de animais, erros, crimes, "
+            "aumento de danos);\n"
+            "- neutro: notícia apenas informativa ou sem relação clara com animais de estimação "
+            "(ex.: garrafas PET, agronegócio, celebridades).\n"
+            "Responda APENAS com um JSON no formato "
             '{{"sentimento": "positivo" | "negativo" | "neutro", "justificativa": "<até 20 palavras>"}}.'
             "\n\nNOTÍCIA:\n\"\"\"\n{texto}\n\"\"\""
         ),
@@ -41,8 +49,10 @@ TEMPLATES = {
         "nome": "Perguntas e respostas (RAG)",
         "descricao": "Responde perguntas usando apenas os trechos recuperados do corpus.",
         "template": (
-            "Use somente os trechos de contexto abaixo para responder à pergunta. Cite o id "
-            "do(s) trecho(s) usados entre colchetes.\n\nCONTEXTO:\n{contexto}\n\n"
+            "Use somente os trechos de contexto abaixo para responder à pergunta, em no máximo "
+            "4 frases. Depois de cada informação, escreva entre colchetes o id do trecho de onde ela "
+            "veio, exatamente como aparece no contexto (ex.: [wiki-wiki_abandono_animais-001]).\n\n"
+            "CONTEXTO:\n{contexto}\n\n"
             "PERGUNTA: {pergunta}"
         ),
     },

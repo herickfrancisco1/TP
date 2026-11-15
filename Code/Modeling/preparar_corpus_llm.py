@@ -176,13 +176,21 @@ def main() -> None:
     print(resumo.to_string())
 
     if not noticias.empty:
+        arquivo_rotulos = PROCESSADO / "noticias_para_sentimento.csv"
+        # Preserva rótulos já feitos (por id e título), para não apagar a rotulagem manual ao recoletar.
+        rotulos_existentes: dict[str, str] = {}
+        if arquivo_rotulos.exists():
+            antigos = pd.read_csv(arquivo_rotulos, encoding="utf-8-sig").fillna("")
+            rotulos_existentes = {str(t).split(". ")[0]: r for t, r in zip(antigos["texto"], antigos["sentimento_rotulo"]) if r}
         base_rotulo = pd.DataFrame([
             {"id": r["id"], "texto": r["texto"], "veiculo": r["metadados"]["veiculo"],
-             "termo_busca": r["metadados"]["termo_busca"], "sentimento_rotulo": ""}
+             "termo_busca": r["metadados"]["termo_busca"],
+             "sentimento_rotulo": rotulos_existentes.get(r["texto"].split(". ")[0], "")}
             for r in corpus if r["fonte"] == "noticias"
         ])
-        base_rotulo.to_csv(PROCESSADO / "noticias_para_sentimento.csv", index=False, encoding="utf-8-sig")
-        print(f"noticias_para_sentimento.csv: {len(base_rotulo)} linhas para rotulagem")
+        base_rotulo.to_csv(arquivo_rotulos, index=False, encoding="utf-8-sig")
+        n_rotuladas = int((base_rotulo["sentimento_rotulo"] != "").sum())
+        print(f"noticias_para_sentimento.csv: {len(base_rotulo)} linhas ({n_rotuladas} já rotuladas)")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 | Arquivo | O que faz |
 |---|---|
-| `api.py` | Aplicação FastAPI: rotas, modelos de validação (Pydantic) e documentação |
+| `api.py` | Aplicação FastAPI: rotas, modelos de validação e de resposta (Pydantic), tratamento de erros e documentação |
 | `dados_petverde.py` | Camada de dados: leitura/escrita dos CSV e do corpus, filtros, indicadores e busca de trechos |
 
 ## Como executar
@@ -40,6 +40,9 @@ python -m pytest -v
 | GET | `/noticias` | Notícias coletadas (com descrição do Selenium, quando houver) |
 | GET | `/corpus` | Trechos de texto preparados para LLMs |
 | GET | `/corpus/busca` | Trechos mais relevantes para uma pergunta (base do RAG) |
+| GET | `/llm/status` | **TP4** — estado do LLM local (carregando, pronto, erro), dispositivo e tempo de carga |
+| POST | `/llm/carregar` | **TP4** — carrega (ou recarrega após erro) o modelo em segundo plano |
+| POST | `/processar_texto` | **TP4** — resumo, sentimento, perguntas e respostas (RAG) ou relatório com o LLM local |
 
 ### GET `/produtos`
 
@@ -81,7 +84,8 @@ Valores inválidos (ex.: `categoria=Carro`, `nota_min=20`) retornam **422** com 
 curl http://127.0.0.1:8000/produtos/3
 ```
 
-Retorna o produto ou **404** `{"detail": "Produto 999 não encontrado."}`.
+Retorna o produto ou **404** no formato padrão de erro (ver [Erros](#formato-dos-erros)):
+`{"erro": "nao_encontrado", "mensagem": "Produto 999 não encontrado.", ...}`.
 
 ### POST `/produtos`
 
@@ -135,5 +139,94 @@ Sem parâmetros. Retorna `total_produtos`, `enviados_via_api`, `nota_media`,
 
 - `/corpus?fonte=wikipedia&limite=5` — lista trechos (`fonte`: `wikipedia`, `noticias` ou `produtos`).
 - `/corpus/busca?q=abandono de animais&k=3` — devolve os `k` trechos mais relevantes com a
-  `pontuacao` de cada um. Na próxima etapa esses trechos serão o **contexto** enviado ao LLM
-  (perguntas e respostas com RAG).
+  `pontuacao` de cada um. Esses trechos são o **contexto** que `POST /processar_texto`
+  (tipo `pergunta`) envia ao LLM.
+
+## IA com LLM local (TP4)
+
+O modelo padrão é o **Qwen/Qwen2.5-1.5B-Instruct**, executado com a biblioteca Transformers
+na própria máquina (justificativa em `Docs/Model/escolha_modelo_llm.md`). Quando a API sobe, o
+modelo começa a carregar **em segundo plano**. Na primeira vez, os pesos (~3 GB) são baixados da
+HuggingFace e ficam no cache local (`~/.cache/huggingface`). Depois disso a API funciona
+offline; para garantir, use `HF_HUB_OFFLINE=1`.
+
+| Variável de ambiente | Padrão | Efeito |
+|---|---|---|
+| `PETVERDE_LLM_MODELO` | `Qwen/Qwen2.5-1.5B-Instruct` | Outro modelo da HuggingFace ou uma pasta local (ex.: `Qwen/Qwen2.5-0.5B-Instruct` em máquinas fracas) |
+| `PETVERDE_LLM_DISPOSITIVO` | `auto` | `auto` usa a GPU se houver; `cuda` ou `cpu` forçam o dispositivo |
+| `PETVERDE_LLM_TIMEOUT` | `90` | Tempo máximo de geração em segundos (acima disso: **504**) |
+| `PETVERDE_LLM_CARREGAR` | `1` | `0` sobe a API sem carregar o modelo (use `POST /llm/carregar` depois) |
+| `PETVERDE_LLM_MAX_CARACTERES` | `6000` | Tamanho máximo do texto (acima disso: **413**) |
+
+### POST `/processar_texto`
+
+| Campo | Tipo | Uso |
+|---|---|---|
+| `tipo` | `resumo` \| `sentimento` \| `pergunta` \| `relatorio` | Obrigatório |
+| `texto` | texto (3 a 6000 caracteres) | Obrigatório, exceto em `relatorio`, onde é um foco opcional. Em `pergunta` é a pergunta |
+| `n_topicos` | inteiro 3–7 (padrão 5) | Só em `resumo` |
+| `k` | inteiro 1–6 (padrão 3) | Só em `pergunta`: trechos buscados no corpus |
+| `fonte` | `wikipedia` \| `noticias` \| `produtos` | Só em `pergunta`: restringe a busca |
+| `max_novos_tokens` | inteiro 16–1024 | Limite de tokens gerados (padrão por tipo) |
+
+```bash
+curl -X POST http://127.0.0.1:8000/processar_texto -H "Content-Type: application/json" \
+  -d '{"tipo": "sentimento", "texto": "Número de animais abandonados no Brasil segue alarmante"}'
+```
+
+Resposta real (**200**, modelo `ProcessarTextoResposta`, RTX 3060). Mais exemplos reais, inclusive de
+cada erro, em `Docs/Model/exemplos_api_real.json`, gerado por `Code/Deployment/testar_api_real.py`:
+
+```json
+{
+  "tipo_analise": "sentimento",
+  "descricao": "Classificação de sentimento (positivo, negativo ou neutro)",
+  "texto_entrada": "Número de animais abandonados no Brasil segue alarmante",
+  "texto_gerado": "{\"sentimento\": \"negativo\", \"justificativa\": \"Abandonamento de animais é um problema grave.\"}",
+  "resultado": {"tipo": "sentimento", "sentimento": "negativo",
+                "justificativa": "Abandonamento de animais é um problema grave.", "formato_saida": "json"},
+  "modelo": {"nome": "Qwen/Qwen2.5-1.5B-Instruct", "dispositivo": "cuda", "execucao": "local"},
+  "metricas": {"tokens_entrada": 324, "tokens_gerados": 27, "tempo_segundos": 1.8, "truncado": false},
+  "processado_em": "2026-11-15T21:10:10.817769Z"
+}
+```
+
+O campo `resultado` muda conforme o `tipo` (união discriminada pelo campo `tipo`):
+
+| `tipo` | Campos de `resultado` |
+|---|---|
+| `resumo` | `topicos` (lista de textos) |
+| `sentimento` | `sentimento` (`positivo`/`negativo`/`neutro`), `justificativa`, `formato_saida` (`json` ou `texto`) |
+| `pergunta` | `resposta`, `fontes_citadas` (ids citados pelo modelo que existem no contexto), `contexto` (trechos enviados), `contexto_encontrado` |
+| `relatorio` | `paragrafos`, `indicadores_usados` (o JSON de `/estatisticas`) |
+
+Em `pergunta`, se a busca não encontrar nenhum trecho, a API **não chama o modelo** e responde
+que não encontrou a informação, em vez de deixar o LLM inventar.
+
+### Formato dos erros
+
+Todas as rotas devolvem erros no mesmo formato (`ErroAPI`):
+
+```json
+{
+  "erro": "modelo_indisponivel",
+  "mensagem": "O modelo Qwen/Qwen2.5-1.5B-Instruct ainda está carregando. ...",
+  "dica": "Acompanhe GET /llm/status; quando o estado for 'pronto', repita a requisição.",
+  "detalhes": {"estado": "carregando", "...": "..."},
+  "detail": "O modelo Qwen/Qwen2.5-1.5B-Instruct ainda está carregando. ..."
+}
+```
+
+| HTTP | `erro` | Quando acontece |
+|---|---|---|
+| 404 | `nao_encontrado` | Produto inexistente |
+| 413 | `texto_muito_longo` | `texto` com mais de 6000 caracteres |
+| 422 | `entrada_invalida` | Tipo desconhecido, texto ausente/vazio, `n_topicos` ou `k` fora da faixa (`detalhes` lista cada campo) |
+| 500 | `falha_na_geracao` | Erro durante a geração, ex.: falta de memória na GPU |
+| 502 | `saida_invalida_do_modelo` | O modelo respondeu fora do formato (ex.: sentimento sem rótulo); `detalhes.saida_bruta` mostra a saída |
+| 503 | `modelo_indisponivel` | Modelo não carregado, ainda carregando ou com erro de carga (cabeçalho `Retry-After`) |
+| 503 | `modelo_ocupado` | Outra geração em andamento passou do tempo de espera |
+| 504 | `tempo_esgotado` | A geração passou de `PETVERDE_LLM_TIMEOUT` segundos |
+
+O campo `detail` repete a `mensagem` para manter compatibilidade com clientes que esperam o
+formato padrão do FastAPI.
