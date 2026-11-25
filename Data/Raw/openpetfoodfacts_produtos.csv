@@ -1,5 +1,11 @@
 ﻿codigo_barras,nome_produto,marcas,especie,embalagem,embalagem_reciclavel,selos,vendido_no_brasil,ecoscore,url
 7897348205302,Golden filhote frango e arroz,Golden,Cão,99; r 140,,7 89738 202691,True,unknown,https://world.openpetfoodfacts.org/product/7897348205302
+0840199684014,Freeze Dried Raw Beef Bites - Single Animal Protein Dog Treats,Vital Essentials,Cão,,,,False,,https://world.openpetfoodfacts.org/product/0840199684014
+0840243141357,Santa Snacks Crunchy Dog Biscuits,Blue Buffalo,Cão,,,,False,,https://world.openpetfoodfacts.org/product/0840243141357
+5998749108093,Dentastix,Pedigree,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/5998749108093
+4047777152897,Dark Fjord,Real nature,Cão,,,,False,,https://world.openpetfoodfacts.org/product/4047777152897
+5010394133852,biscrok multi mix,PEDIGREE,Cão,carta,,Punto Verde; Sin aromas artificiales,False,unknown,https://world.openpetfoodfacts.org/product/5010394133852
+3065890135116,cesar,mars pf,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/3065890135116
 8435637403450,Wild - Saumon aux myrtilles,,Cão,,,,False,,https://world.openpetfoodfacts.org/product/8435637403450
 0052742209708,METABOLIC weight loss & maintenance,Hill's,Cão,,,,False,,https://world.openpetfoodfacts.org/product/0052742209708
 0064992184124,Regional Red,"Champion petfoods, Orijen",Cão,sac,,,False,,https://world.openpetfoodfacts.org/product/0064992184124
@@ -119,7 +125,6 @@
 7613036968829,Whirlers Bacon and Cheese Dog Treats,Bakers,Cão,,,No rawhide,False,unknown,https://world.openpetfoodfacts.org/product/7613036968829
 4056489407225,Pure Taste,Orlando,Cão,plastique,,no preservatives; no colorings; no flavors,False,unknown,https://world.openpetfoodfacts.org/product/4056489407225
 4000487227361,150G Fun Tastix Jambon / Fromage Fido,Purina,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/4000487227361
-5010394133852,biscrok multi mix,PEDIGREE,Cão,carta,,Punto Verde; Sin aromas artificiales,False,unknown,https://world.openpetfoodfacts.org/product/5010394133852
 5010394996587,markies original,PEDIGREE,Cão,boite en carton,True,,False,unknown,https://world.openpetfoodfacts.org/product/5010394996587
 3222270001205,croquettes chiens purina,Purina,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/3222270001205
 5010394001502,Pedigree Snack Dentastix Fresh Petit Chien,,Cão,,,,False,,https://world.openpetfoodfacts.org/product/5010394001502
@@ -128,7 +133,6 @@
 8011789501604,polpettone manzo pollo per cane,Crancy,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/8011789501604
 8007520011440,miglior cane paté vitello carote,Morando,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/8007520011440
 4056489933700,Salmon bites,Orlando,Cão,,,,False,,https://world.openpetfoodfacts.org/product/4056489933700
-3065890135116,César pâté chien,mars pf,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/3065890135116
 7613036514415,Croquettes chiens,,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/7613036514415
 4003572990850,Wild Nature Adult Mono-Protein Fisch,Dehner,Cão,,,,False,,https://world.openpetfoodfacts.org/product/4003572990850
 93362986,cesar beef n. liver,Cesar,Cão,,,,False,unknown,https://world.openpetfoodfacts.org/product/93362986
@@ -145,15 +149,22 @@
 3760260844277,Pâtée pour chien - Effilochés - Dinde au saumon,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260844277
 3760260846103,Pâtée pour chien Monoprotéine - Sanglier,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260846103
 3760260846097,Pâtée pour chien Monoprotéine - Saumon,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260846097
-3760260846080,Pâtée pour chien Monoprotéine - Agneau,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260846080
-3760260844802,Pâtée pour chien Monoprotéine Poulet,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260844802
-3760260846073,Ragoût pour chien - Sanglier,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260846073
-3760260846066,Ragoût pour chien - Poulet,Atavik,Cão,,,,False,,https://world.openpetfoodfacts.org/product/3760260846066
 7891000257944,Friskies MEGAMIX Seleccción ESPECIAL (CASTRADOS/ESTERELIZADOS),Purina,Gato,,,,True,,https://world.openpetfoodfacts.org/product/7891000257944
 7898242036207,Bionatural Prime Gatos Filhotes Salmão,"Bionatural, Special Dog",Gato,,,iso 14001; iso 9001; no artificial colors; no artificial flavors; no artificial preservatives; haccp; iso 45001; no artificial colours and preservatives; BPF,True,,https://world.openpetfoodfacts.org/product/7898242036207
 7898242036214,Bionatural Prime Gatos Filhotes Salmão,"Bionatural, Special Dog",Gato,,,,True,,https://world.openpetfoodfacts.org/product/7898242036214
 7613287159373,Delicious pollo,Purina,Gato,,,,True,unknown,https://world.openpetfoodfacts.org/product/7613287159373
 7890110202394,Trufa língua de gato,Kopenhagen,Gato,,,,True,unknown,https://world.openpetfoodfacts.org/product/7890110202394
+0064992718916,Guardian 8 Formula,Orijen,Gato,,,,False,,https://world.openpetfoodfacts.org/product/0064992718916
+0840243105502,Blue Buffalo small breed adult chicken,Blue Buffalo,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/0840243105502
+0840243140510,Tastefuls Chicken Entree,Blue Buffalo,Gato,canned,,natural flavors; Chicken Entreé Pate,False,unknown,https://world.openpetfoodfacts.org/product/0840243140510
+0055800117090,Indoor Pâté,Friskies,Gato,,,no colorings,False,unknown,https://world.openpetfoodfacts.org/product/0055800117090
+0056366006866,Chicken dinner pate,Friskies,Gato,,,,False,,https://world.openpetfoodfacts.org/product/0056366006866
+80393313,Gourmet Mousse De Poisson De L'océan Pour Chats,Purina,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/80393313
+3250392415235,Émincé en gelée pour chat,Canaillou,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/3250392415235
+0064992281182,Six Fish,Orijen,Gato,,,with sunflower oil,False,unknown,https://world.openpetfoodfacts.org/product/0064992281182
+0064992282189,Regional Red,Orijen,Gato,,,,False,,https://world.openpetfoodfacts.org/product/0064992282189
+7613033564673,Pro Plan Sterilised - Croquettes Chat Stérilisé Dinde 400G,Purina,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/7613033564673
+4770608262051,Whiskas Tasty mix keuze van de chef in saus,Whiskas,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/4770608262051
 0056366006965,Pâté Chef’s Dinner,"Friskies, Purina",Gato,,,,False,,https://world.openpetfoodfacts.org/product/0056366006965
 5900951251092,lait chat whyskas,Whiskas,Gato,3 x 200 ml,,,False,d,https://world.openpetfoodfacts.org/product/5900951251092
 6001069034436,Dry Adult Cat Food,Catmor,Gato,,,,False,,https://world.openpetfoodfacts.org/product/6001069034436
@@ -176,7 +187,6 @@
 3222270189927,Pro Plan Pâtée Delicate à La Dinde,Purina,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/3222270189927
 0038100138521,Pro Plan Veterinary Diets Hydrolyzed HA,"Nestlé, Purina",Gato,plastic,False,,False,,https://world.openpetfoodfacts.org/product/0038100138521
 0055800331878,beyond poisson,Purina,Gato,plastique,,purina,False,,https://world.openpetfoodfacts.org/product/0055800331878
-0055800117090,Indoor Pâté,"Friskies, Purina",Gato,,,no colorings,False,unknown,https://world.openpetfoodfacts.org/product/0055800117090
 0056366115797,Turkey & giblets dinner pate,Friskies,Gato,,,,False,,https://world.openpetfoodfacts.org/product/0056366115797
 0056366006989,Seafood Supreme pâté,"Friskies, Purina",Gato,,,,False,,https://world.openpetfoodfacts.org/product/0056366006989
 0056366006903,Pâté Salmon Dinner,Friskies,Gato,,,,False,,https://world.openpetfoodfacts.org/product/0056366006903
@@ -289,13 +299,3 @@
 7613037528879,Succulent grill,"Felix, Purina",Gato,,,triman,False,,https://world.openpetfoodfacts.org/product/7613037528879
 8445290628329,Gourmet nature's creations,"Purina, gourmet",Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/8445290628329
 7613033736926,snack gato party,Purina,Gato,,,green dot; no colorings,False,unknown,https://world.openpetfoodfacts.org/product/7613033736926
-7613033566417,ProPlan,PRO PLAN,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/7613033566417
-3560070495337,companino vitalive Sticks,Carrefour,Gato,6x5gr,,green dot; no colorings,False,unknown,https://world.openpetfoodfacts.org/product/3560070495337
-3560071082222,Companino vitalive Sticks,Carrefour,Gato,kunststoff,,,False,unknown,https://world.openpetfoodfacts.org/product/3560071082222
-3560070728077,Companino vitalive Snacks,Carrefour,Gato,,,omega 3,False,unknown,https://world.openpetfoodfacts.org/product/3560070728077
-4311501477007,Huhn mit Lachsöl & Löwenzahn Naturals,Edeka💛,Gato,90 c pp,,,False,,https://world.openpetfoodfacts.org/product/4311501477007
-4047777169307,katzenstangerl,,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/4047777169307
-4008429055331,Cat Treat Biscuits With Cheese & Beef Flavour,Dreamies,Gato,mixed plastic film packet,False,natural ingredients,False,unknown,https://world.openpetfoodfacts.org/product/4008429055331
-4047777170860,Crunchy snack,,Gato,,,,False,,https://world.openpetfoodfacts.org/product/4047777170860
-4047777169819,Soft Cubes Thunfisch,Moments,Gato,,,,False,unknown,https://world.openpetfoodfacts.org/product/4047777169819
-4008429037948,Dreamies med okse,"Dreamies, Waltham",Gato,plastic,False,,False,unknown,https://world.openpetfoodfacts.org/product/4008429037948
