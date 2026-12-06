@@ -1,0 +1,268 @@
+{
+  "data": "2026-11-15 17:51",
+  "ambiente": {
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+  },
+  "observacao_rotulos": "Rótulos de sentimento das 45 notícias feitos com apoio de IA (Claude) e revisados pelo autor; a distribuição é desbalanceada (maioria positiva).",
+  "llms": [
+    {
+      "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dispositivo": "cuda",
+      "tempo_carregamento_s": 4.9,
+      "vram_pico_mb": 989,
+      "n_noticias": 45,
+      "sentimento": {
+        "acuracia": 0.667,
+        "f1_macro": 0.525,
+        "f1_por_classe": {
+          "positivo": 0.787,
+          "negativo": 0.333,
+          "neutro": 0.455
+        }
+      },
+      "pct_json_valido": 95.6,
+      "saidas_invalidas": 1,
+      "tempo_medio_sentimento_s": 2.4,
+      "exemplos_sentimento": [
+        {
+          "noticia": "Setembro Caramelo promove vacinação, adoção e ações de proteção animal em Maringá",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A noticia menciona medidas de proteção animal, vacinação e adoção, que são consideradas benefícios para o bem-estar animal.\"}"
+        },
+        {
+          "noticia": "Setembro Caramelo: Maringá tem ações de vacinação, adoção e conscientização sobre o bem-estar animal",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A noticia menciona medidas de vacinação, adoção e conscientização sobre o bem-estar animal, indicando uma preocupação com o bem-estar animal na cidade de Maringá.\"}"
+        },
+        {
+          "noticia": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado no Shopping Jardins",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A feira de adoção reúne animais de estimação e promove a adotar cães e gatos, contribuindo para o bem-estar animal.\"}"
+        },
+        {
+          "noticia": "Adasfa e Shopping Jardins realizam evento de adoção animal neste sábado",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"O evento de adoção animal promovido pela Adasfa e Shopping Jardins é uma iniciativa benéfica e responsável para incentivar a adoção de animais por parte dos clientes.\"}"
+        },
+        {
+          "noticia": "Ação leva vacinação de pets e mudas à Zona Sul de Manaus",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Ação de vacinar animais na área de Manaus, incluindo a Zona Sul, é considerada uma medida eficaz para prevenção de doenças e contaminação. Além disso, a adoção de medidas como vacinação contribui para a saúde pública e a preservação da"
+        }
+      ],
+      "amostra_resumo": {
+        "trecho": "wiki-wiki_consumo_sustentavel-001",
+        "saida": "1. Consumo Sustentável: É o uso de recursos que seja limitado.\n2. Engajamento Cívico: Acredita-se que os recursos devem ser usados de maneira responsável.\n3. Planeta Não Suporta: Conforme a crise ambiental, a ideia é que os recursos não podem suportar o modelo de consumo atual.",
+        "tempo_s": 3.29,
+        "tokens_gerados": 81,
+        "tokens_por_s": 24.6
+      },
+      "amostra_pergunta": {
+        "pergunta": "Qual é o problema do abandono de animais no Brasil?",
+        "saida": "O abandono de animais é um problema significativo no Brasil, especialmente em áreas urbanas. A pesquisa mencionada sugere que cerca de 12% e 13% das apreensões de animais ocorrem no estado de São Paulo, respectivamente. Além disso, há um aumento na quantidade de animais recolhidos para centros de zoonoses, onde eles ficam alojados por um período de tempo. Portanto, o abandono de animais é um problema importante que precisa ser combatido.",
+        "tempo_s": 4.76,
+        "citacoes_validas": []
+      }
+    },
+    {
+      "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dispositivo": "cuda",
+      "tempo_carregamento_s": 123.1,
+      "vram_pico_mb": 2995,
+      "n_noticias": 45,
+      "sentimento": {
+        "acuracia": 0.822,
+        "f1_macro": 0.693,
+        "f1_por_classe": {
+          "positivo": 0.912,
+          "negativo": 0.667,
+          "neutro": 0.5
+        }
+      },
+      "pct_json_valido": 100.0,
+      "saidas_invalidas": 0,
+      "tempo_medio_sentimento_s": 2.72,
+      "exemplos_sentimento": [
+        {
+          "noticia": "Setembro Caramelo promove vacinação, adoção e ações de proteção animal em Maringá",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Vacinação, adoção e ações de proteção animal são benefícios para os animais.\"}"
+        },
+        {
+          "noticia": "Setembro Caramelo: Maringá tem ações de vacinação, adoção e conscientização sobre o bem-estar animal",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A notícia destaca atividades como vacinação, adoção e conscientização sobre bem-estar animal, indicando uma abordagem positiva.\"}"
+        },
+        {
+          "noticia": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado no Shopping Jardins",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A feira de adoção reúne cães e gatos, indicando uma preocupação com o bem-estar dos animais e o crescimento do setor responsável.\"}"
+        },
+        {
+          "noticia": "Adasfa e Shopping Jardins realizam evento de adoção animal neste sábado",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"O evento de adoção animal promovido pelo Adasfa e Shopping Jardins é uma iniciativa benéfica que beneficia os animais e incentiva a adopção, contribuindo para o bem-estar dos cães e gatos.\"}"
+        },
+        {
+          "noticia": "Ação leva vacinação de pets e mudas à Zona Sul de Manaus",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Vacinação de pets e mudas são atividades benéficas para a saúde dos animais.\"}"
+        }
+      ],
+      "amostra_resumo": {
+        "trecho": "wiki-wiki_consumo_sustentavel-001",
+        "saida": "Tópico 1: A importância de uma consciência ambiental.\nTópico 2: Mudanças necessárias nos padrões de consumo.\nTópico 3: Transformação cultural para um consumo sustentável.",
+        "tempo_s": 2.73,
+        "tokens_gerados": 54,
+        "tokens_por_s": 19.8
+      },
+      "amostra_pergunta": {
+        "pergunta": "Qual é o problema do abandono de animais no Brasil?",
+        "saida": "O problema do abandono de animais no Brasil, conforme mencionado no contexto, se refere especificamente ao abandono de animais domésticos, especialmente cães e gatos, em grandes centros urbanos. Segundo dados fornecidos:\n\n- Em 2002, a Associação Santuário Ecológico Rancho dos Gnomos recebeu aproximadamente 2.500 animais encaminhados pela Polícia Ambiental e Ibama.\n- Em 2003, essa quantidade aumentou para cerca de 2.400 animais.\n- Esses números representam apenas 12% e 13%, respectivamente, do total de apreensões realizadas no Estado de São Paulo.\n\nEstes dados indicam que há um grande número de animais sendo recolhidos, muitas vezes para serem sacrificados, em razão do abandono. Isso sugere que existe um alto nível de abandono de animais domésticos em áreas urbanas brasileiras.",
+        "tempo_s": 10.9,
+        "citacoes_validas": []
+      }
+    },
+    {
+      "modelo": "Qwen/Qwen2.5-3B-Instruct",
+      "dispositivo": "cuda",
+      "tempo_carregamento_s": 192.3,
+      "vram_pico_mb": 6052,
+      "n_noticias": 45,
+      "sentimento": {
+        "acuracia": 0.733,
+        "f1_macro": 0.728,
+        "f1_por_classe": {
+          "positivo": 0.792,
+          "negativo": 0.8,
+          "neutro": 0.593
+        }
+      },
+      "pct_json_valido": 100.0,
+      "saidas_invalidas": 0,
+      "tempo_medio_sentimento_s": 2.64,
+      "exemplos_sentimento": [
+        {
+          "noticia": "Setembro Caramelo promove vacinação, adoção e ações de proteção animal em Maringá",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Promove ações que beneficiam animais de estimação através de vacinação e adoção.\"}"
+        },
+        {
+          "noticia": "Setembro Caramelo: Maringá tem ações de vacinação, adoção e conscientização sobre o bem-estar animal",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Anotação de ações voltadas ao bem-estar animal através de vacinação e adoção.\"}"
+        },
+        {
+          "noticia": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado no Shopping Jardins",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Reunião de adoção promove bem-estar animal através da adoção responsável.\"}"
+        },
+        {
+          "noticia": "Adasfa e Shopping Jardins realizam evento de adoção animal neste sábado",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"neutro\", \"justificativa\": \"Anotação apenas informando sobre evento de adoção, sem detalhes sobre animais ou impacto ambiental.\"}"
+        },
+        {
+          "noticia": "Ação leva vacinação de pets e mudas à Zona Sul de Manaus",
+          "rotulo": "positivo",
+          "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Vacinação de pets promove saúde animal e introdução de mudas contribui para a sustentabilidade ambiental.\"}"
+        }
+      ],
+      "amostra_resumo": {
+        "trecho": "wiki-wiki_consumo_sustentavel-001",
+        "saida": "1. **Limitação dos Recursos**: A mensagem principal é que os recursos naturais são limitados, incentivando os tutores de pets e petshops a considerarem a eficiência e a durabilidade ao adquirir produtos.\n\n2. **Revisão do Sistema de Consumo**: É importante reconhecer que o atual modelo de consumo está obsoleto e necessita de uma revisão. Isso inclui a busca por alternativas sustentáveis e práticas mais responsáveis.\n\n3. **Adoção de Práticas Sustentáveis**: Os tutores de pets e petshops devem adotar práticas que promovam a conservação ambiental, como a escolha de produtos biodegradáveis, reciclagem e a promoção de cuidados com a saúde animal de maneira sustentável.",
+        "tempo_s": 11.2,
+        "tokens_gerados": 177,
+        "tokens_por_s": 15.8
+      },
+      "amostra_pergunta": {
+        "pergunta": "Qual é o problema do abandono de animais no Brasil?",
+        "saida": "O problema do abandono de animais no Brasil, conforme evidenciado pelos trechos de contexto, é significativo, especialmente em grandes centros urbanos. Essa prática afeta de maneira crescente os cães e gatos domésticos. De acordo com [wiki-wiki_abandono_animais-001], em São Paulo, por exemplo, a Associação Santuário Ecológico Rancho dos Gnomos recebeu em 2002 e 2003 grande número de animais abandonados, representando 12% e 13% respectivamente do total de apreensões realizadas no Estado de São Paulo. Além disso, esses animais frequentemente são recolhidos para os centros de zoonoses, onde ficam por um curto período antes de serem sacrificados. Isso sugere que o abandono de animais é um problema grave que resulta em alta taxa de mortalidade desses animais, além de demandar recursos para seu recolhimento e tratamento.",
+        "tempo_s": 14.06,
+        "citacoes_validas": [
+          "wiki-wiki_abandono_animais-001"
+        ]
+      }
+    }
+  ],
+  "classificador_bert": {
+    "modelo": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+    "tipo": "classificador (encoder, estilo BERT)",
+    "tempo_carregamento_s": 1.2,
+    "n_noticias": 45,
+    "sentimento": {
+      "acuracia": 0.689,
+      "f1_macro": 0.428,
+      "f1_por_classe": {
+        "positivo": 0.824,
+        "negativo": 0.462,
+        "neutro": 0.0
+      }
+    },
+    "tempo_medio_sentimento_s": 0.006,
+    "observacao": "Só classifica sentimento; não gera resumo, respostas nem relatório."
+  },
+  "cpu": {
+    "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dispositivo": "cpu",
+    "tempo_carregamento_s": 4.0,
+    "vram_pico_mb": null,
+    "n_noticias": 10,
+    "sentimento": {
+      "acuracia": 1.0,
+      "f1_macro": 0.333,
+      "f1_por_classe": {
+        "positivo": 1.0,
+        "negativo": 0.0,
+        "neutro": 0.0
+      }
+    },
+    "pct_json_valido": 100.0,
+    "saidas_invalidas": 0,
+    "tempo_medio_sentimento_s": 15.75,
+    "exemplos_sentimento": [
+      {
+        "noticia": "Setembro Caramelo promove vacinação, adoção e ações de proteção animal em Maringá",
+        "rotulo": "positivo",
+        "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Vacinação, adoção e ações de proteção animal são benefícios para os animais.\"}"
+      },
+      {
+        "noticia": "Setembro Caramelo: Maringá tem ações de vacinação, adoção e conscientização sobre o bem-estar animal",
+        "rotulo": "positivo",
+        "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A notícia destaca atividades como vacinação, adoção e conscientização sobre bem-estar animal, indicando uma abordagem positiva.\"}"
+      },
+      {
+        "noticia": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado no Shopping Jardins",
+        "rotulo": "positivo",
+        "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"A feira de adoção reúne cães e gatos, indicando uma preocupação com o bem-estar dos animais e o crescimento do setor responsável.\"}"
+      },
+      {
+        "noticia": "Adasfa e Shopping Jardins realizam evento de adoção animal neste sábado",
+        "rotulo": "positivo",
+        "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"O evento de adoção animal promovido pelo Adasfa e Shopping Jardins é uma iniciativa benéfica que beneficia os animais e incentiva a adopção, contribuindo para o bem-estar dos cães e gatos.\"}"
+      },
+      {
+        "noticia": "Ação leva vacinação de pets e mudas à Zona Sul de Manaus",
+        "rotulo": "positivo",
+        "saida": "{\"sentimento\": \"positivo\", \"justificativa\": \"Vacinação de pets e mudas são atividades benéficas para a saúde dos animais.\"}"
+      }
+    ],
+    "amostra_resumo": {
+      "trecho": "wiki-wiki_consumo_sustentavel-001",
+      "saida": "Tópico 1: A importância de uma consciência ambiental.\nTópico 2: Mudanças necessárias nos padrões de consumo.\nTópico 3: Transformação cultural para um consumo sustentável.",
+      "tempo_s": 16.02,
+      "tokens_gerados": 54,
+      "tokens_por_s": 3.4
+    },
+    "amostra_pergunta": {
+      "pergunta": "Qual é o problema do abandono de animais no Brasil?",
+      "saida": "O problema do abandono de animais no Brasil, conforme mencionado no contexto, se refere especificamente ao abandono de animais domésticos, especialmente cães e gatos, em grandes centros urbanos. Segundo dados fornecidos:\n\n- Em 2002, a Associação Santuário Ecológico Rancho dos Gnomos recebeu aproximadamente 2.500 animais encaminhados pela Polícia Ambiental e Ibama.\n- Em 2003, essa quantidade aumentou para cerca de 2.400 animais.\n- Esses números representam apenas 12% e 13%, respectivamente, do total de apreensões realizadas no Estado de São Paulo.\n\nEstes dados indicam que há um grande número de animais sendo recolhidos, muitas vezes para serem sacrificados, em razão do abandono. Isso sugere que existe um alto nível de abandono de animais domésticos em áreas urbanas brasileiras.",
+      "tempo_s": 60.8,
+      "citacoes_validas": []
+    }
+  }
+}

@@ -1,0 +1,447 @@
+[
+  {
+    "caso": "status do modelo",
+    "status": 200,
+    "resposta": {
+      "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "estado": "pronto",
+      "dispositivo": "cuda",
+      "tempo_carregamento_s": 7.8,
+      "memoria_gpu_mb": 2945.3,
+      "timeout_s": 90.0,
+      "ocupado": false,
+      "erro": null
+    }
+  },
+  {
+    "caso": "sentimento negativo",
+    "requisicao": {
+      "tipo": "sentimento",
+      "texto": "Número de animais abandonados no Brasil segue alarmante"
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "sentimento",
+      "descricao": "Classificação de sentimento (positivo, negativo ou neutro)",
+      "texto_entrada": "Número de animais abandonados no Brasil segue alarmante",
+      "texto_gerado": "{\"sentimento\": \"negativo\", \"justificativa\": \"Abandonamento de animais é um problema grave.\"}",
+      "resultado": {
+        "tipo": "sentimento",
+        "sentimento": "negativo",
+        "justificativa": "Abandonamento de animais é um problema grave.",
+        "formato_saida": "json"
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 324,
+        "tokens_gerados": 27,
+        "tempo_segundos": 1.8,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:10.817769Z"
+    }
+  },
+  {
+    "caso": "sentimento positivo",
+    "requisicao": {
+      "tipo": "sentimento",
+      "texto": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado"
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "sentimento",
+      "descricao": "Classificação de sentimento (positivo, negativo ou neutro)",
+      "texto_entrada": "Feira de adoção reúne cerca de 30 cães e gatos neste sábado",
+      "texto_gerado": "{\"sentimento\": \"positivo\", \"justificativa\": \"A feira de adoção reúne cães e gatos, indicando uma preocupação com o bem-estar dos animais e o crescimento do setor responsável.\"}",
+      "resultado": {
+        "tipo": "sentimento",
+        "sentimento": "positivo",
+        "justificativa": "A feira de adoção reúne cães e gatos, indicando uma preocupação com o bem-estar dos animais e o crescimento do setor responsável.",
+        "formato_saida": "json"
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 334,
+        "tokens_gerados": 54,
+        "tempo_segundos": 3.13,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:13.955601Z"
+    }
+  },
+  {
+    "caso": "sentimento neutro",
+    "requisicao": {
+      "tipo": "sentimento",
+      "texto": "Marcopolo transforma 3 mil garrafas pets em tecido sustentável para poltronas"
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "sentimento",
+      "descricao": "Classificação de sentimento (positivo, negativo ou neutro)",
+      "texto_entrada": "Marcopolo transforma 3 mil garrafas pets em tecido sustentável para poltronas",
+      "texto_gerado": "{\"sentimento\": \"positivo\", \"justificativa\": \"A notícia destaca uma iniciativa de reciclagem de garrafas PET para produção de tecidos sustentáveis, beneficiando tanto os animais quanto a sustentabilidade.\"}",
+      "resultado": {
+        "tipo": "sentimento",
+        "sentimento": "positivo",
+        "justificativa": "A notícia destaca uma iniciativa de reciclagem de garrafas PET para produção de tecidos sustentáveis, beneficiando tanto os animais quanto a sustentabilidade.",
+        "formato_saida": "json"
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 335,
+        "tokens_gerados": 54,
+        "tempo_segundos": 3.62,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:17.578551Z"
+    }
+  },
+  {
+    "caso": "resumo",
+    "requisicao": {
+      "tipo": "resumo",
+      "n_topicos": 3,
+      "texto": "Consumo sustentável ou Consumo responsável é um comportamento que incorpora o fato de que os recursos são limitados, e corresponde a um engajamento ativo cívica para a qualidade de vida pessoal e coletiva. O consumo sustentável baseia-se na ideia de que o planeta não pode suportar os velhos padrões utilizados nas últimas décadas para a extração, produção, comercialização e descarte de bens."
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "resumo",
+      "descricao": "Resumo automático em tópicos",
+      "texto_entrada": "Consumo sustentável ou Consumo responsável é um comportamento que incorpora o fato de que os recursos são limitados, e corresponde a um engajamento ativo cívica para a qualidade de vida pessoal e coletiva. O consumo sustentável baseia-se na ideia de que o planeta não pode suportar os velhos padrões utilizados nas últimas décadas para a extração, produção, comercialização e descarte de bens.",
+      "texto_gerado": "Tópico 1: Conscientizar sobre recursos limitados e impacto ambiental\n\nTópico 2: Engajamento ativo cívico para qualidade de vida pessoal e coletiva\n\nTópico 3: Base da sustentabilidade: uso racional dos recursos naturais",
+      "resultado": {
+        "tipo": "resumo",
+        "topicos": [
+          "Conscientizar sobre recursos limitados e impacto ambiental",
+          "Engajamento ativo cívico para qualidade de vida pessoal e coletiva",
+          "Base da sustentabilidade: uso racional dos recursos naturais"
+        ]
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 252,
+        "tokens_gerados": 67,
+        "tempo_segundos": 4.31,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:21.891079Z"
+    }
+  },
+  {
+    "caso": "pergunta (RAG)",
+    "requisicao": {
+      "tipo": "pergunta",
+      "texto": "Qual é o problema do abandono de animais no Brasil?",
+      "k": 3
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "pergunta",
+      "descricao": "Perguntas e respostas com contexto do corpus (RAG)",
+      "texto_entrada": "Qual é o problema do abandono de animais no Brasil?",
+      "texto_gerado": "O problema do abandono de animais no Brasil se manifesta principalmente nas grandes cidades, especialmente na região do sul e centro-oeste, onde ocorrem altas taxas de crescimento populacional e baixas taxas de adoção responsável. [wiki-wiki_abandono_animais-001]",
+      "resultado": {
+        "tipo": "pergunta",
+        "resposta": "O problema do abandono de animais no Brasil se manifesta principalmente nas grandes cidades, especialmente na região do sul e centro-oeste, onde ocorrem altas taxas de crescimento populacional e baixas taxas de adoção responsável. [wiki-wiki_abandono_animais-001]",
+        "fontes_citadas": [
+          "wiki-wiki_abandono_animais-001"
+        ],
+        "contexto": [
+          {
+            "id": "wiki-wiki_abandono_animais-001",
+            "fonte": "wikipedia",
+            "titulo": "Abandono de animais",
+            "pontuacao": 6
+          },
+          {
+            "id": "noticia-010",
+            "fonte": "noticias",
+            "titulo": "Portal UFS - Divisão de Animais Comunitários da UFS reforça o combate ao abandono de animais nos campi",
+            "pontuacao": 5
+          },
+          {
+            "id": "noticia-006",
+            "fonte": "noticias",
+            "titulo": "Campanha incentiva a adoção responsável e alerta sobre abandono de animais",
+            "pontuacao": 4
+          }
+        ],
+        "contexto_encontrado": true
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 549,
+        "tokens_gerados": 68,
+        "tempo_segundos": 4.27,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:26.173828Z"
+    }
+  },
+  {
+    "caso": "pergunta sem contexto",
+    "requisicao": {
+      "tipo": "pergunta",
+      "texto": "Quem ganhou a Copa de 1970?"
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "pergunta",
+      "descricao": "Perguntas e respostas com contexto do corpus (RAG)",
+      "texto_entrada": "Quem ganhou a Copa de 1970?",
+      "texto_gerado": "Não encontrei no corpus do PetVerde informações sobre essa pergunta.",
+      "resultado": {
+        "tipo": "pergunta",
+        "resposta": "Não encontrei no corpus do PetVerde informações sobre essa pergunta.",
+        "fontes_citadas": [],
+        "contexto": [],
+        "contexto_encontrado": false
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 0,
+        "tokens_gerados": 0,
+        "tempo_segundos": 0.0,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:26.181428Z"
+    }
+  },
+  {
+    "caso": "relatorio",
+    "requisicao": {
+      "tipo": "relatorio",
+      "texto": "embalagens dos petiscos"
+    },
+    "status": 200,
+    "resposta": {
+      "tipo_analise": "relatorio",
+      "descricao": "Relatório de sustentabilidade a partir dos indicadores",
+      "texto_entrada": "embalagens dos petiscos",
+      "texto_gerado": "Relatório Sustentável do PetShop\n\nVisão Geral:\n\nO PetShop apresenta uma média de nota de 7.77 nas categorias de produtos, com uma variação entre os diferentes tipos de itens vendidos. A maior parte das categorias tem notas acima da média, indicando que a empresa está se destacando em termos de qualidade e preço.\n\nCategorias que Mais Precisam de Atenção:\n\n- **Petisco**: Embora tenha uma nota média baixa (7.0), o percentual de embalagens recicláveis (57.89%) é muito baixo (57.89%). Isso sugere que há espaço para melhorar na redução de resíduos sólidos.\n  \nRecomendações Práticas Ligadas ao ODS 12:\n\n1. **Promover Reciclagem de Embalagens**:\n   - Implementar campanhas educativas sobre a importância da reciclagem de embalagens de petiscos.\n   - Oferecer incentivos financeiros ou promocionais para clientes que retornarem embalagens usadas.\n\n2. **Adotar Produtos Recicláveis**:\n   - Investir em ração e acessórios feitos com materiais recicláveis.\n   - Promover a compra de produtos de embalagens recicláveis como alternativa à compra de embalagens plásticas.\n\n3. **Melhorar a Gestão de Carbono**:\n   - Implementar medidas ambientais para reduzir o carbono médio emitido por cada produto.\n   - Considerar a adoção de tecnologias de energia renovável para minimizar impactos ambientais.\n\nEstas recomendações são direcionadas diretamente ao ODS 12, focando na redução do uso de embalagens inadequadas e na promoção de produtos mais sustentáveis.",
+      "resultado": {
+        "tipo": "relatorio",
+        "paragrafos": [
+          "Relatório Sustentável do PetShop",
+          "Visão Geral:",
+          "O PetShop apresenta uma média de nota de 7.77 nas categorias de produtos, com uma variação entre os diferentes tipos de itens vendidos. A maior parte das categorias tem notas acima da média, indicando que a empresa está se destacando em termos de qualidade e preço.",
+          "Categorias que Mais Precisam de Atenção:",
+          "- **Petisco**: Embora tenha uma nota média baixa (7.0), o percentual de embalagens recicláveis (57.89%) é muito baixo (57.89%). Isso sugere que há espaço para melhorar na redução de resíduos sólidos.",
+          "Recomendações Práticas Ligadas ao ODS 12:",
+          "1. **Promover Reciclagem de Embalagens**:\n   - Implementar campanhas educativas sobre a importância da reciclagem de embalagens de petiscos.\n   - Oferecer incentivos financeiros ou promocionais para clientes que retornarem embalagens usadas.",
+          "2. **Adotar Produtos Recicláveis**:\n   - Investir em ração e acessórios feitos com materiais recicláveis.\n   - Promover a compra de produtos de embalagens recicláveis como alternativa à compra de embalagens plásticas.",
+          "3. **Melhorar a Gestão de Carbono**:\n   - Implementar medidas ambientais para reduzir o carbono médio emitido por cada produto.\n   - Considerar a adoção de tecnologias de energia renovável para minimizar impactos ambientais.",
+          "Estas recomendações são direcionadas diretamente ao ODS 12, focando na redução do uso de embalagens inadequadas e na promoção de produtos mais sustentáveis."
+        ],
+        "indicadores_usados": {
+          "total_produtos": 120,
+          "enviados_via_api": 0,
+          "nota_media": 7.77,
+          "pct_embalagem_reciclavel": 71.7,
+          "pegada_carbono_media_kgco2": 4.37,
+          "preco_medio_reais": 136.86,
+          "por_categoria": [
+            {
+              "categoria": "Acessório",
+              "produtos": 32,
+              "nota_media": 8.36,
+              "pct_reciclavel": 81.25,
+              "preco_medio": 160.77,
+              "carbono_medio": 4.09
+            },
+            {
+              "categoria": "Brinquedo",
+              "produtos": 19,
+              "nota_media": 7.66,
+              "pct_reciclavel": 68.42,
+              "preco_medio": 104.8,
+              "carbono_medio": 3.81
+            },
+            {
+              "categoria": "Higiene",
+              "produtos": 37,
+              "nota_media": 7.86,
+              "pct_reciclavel": 78.38,
+              "preco_medio": 144.17,
+              "carbono_medio": 4.73
+            },
+            {
+              "categoria": "Petisco",
+              "produtos": 19,
+              "nota_media": 7.0,
+              "pct_reciclavel": 57.89,
+              "preco_medio": 127.02,
+              "carbono_medio": 4.74
+            },
+            {
+              "categoria": "Ração",
+              "produtos": 13,
+              "nota_media": 7.3,
+              "pct_reciclavel": 53.85,
+              "preco_medio": 118.45,
+              "carbono_medio": 4.34
+            }
+          ]
+        }
+      },
+      "modelo": {
+        "nome": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dispositivo": "cuda",
+        "execucao": "local"
+      },
+      "metricas": {
+        "tokens_entrada": 667,
+        "tokens_gerados": 409,
+        "tempo_segundos": 25.65,
+        "truncado": false
+      },
+      "processado_em": "2026-11-15T21:10:51.843264Z"
+    }
+  },
+  {
+    "caso": "erro 422 tipo inválido",
+    "requisicao": {
+      "tipo": "traducao",
+      "texto": "olá mundo"
+    },
+    "status": 422,
+    "resposta": {
+      "erro": "entrada_invalida",
+      "mensagem": "Dados de entrada inválidos — tipo: Input should be 'resumo', 'sentimento', 'pergunta' or 'relatorio'",
+      "dica": "Confira os campos e tipos na documentação em /docs.",
+      "detalhes": [
+        {
+          "campo": "tipo",
+          "problema": "Input should be 'resumo', 'sentimento', 'pergunta' or 'relatorio'"
+        }
+      ],
+      "detail": "Dados de entrada inválidos — tipo: Input should be 'resumo', 'sentimento', 'pergunta' or 'relatorio'"
+    }
+  },
+  {
+    "caso": "erro 422 sem texto",
+    "requisicao": {
+      "tipo": "resumo"
+    },
+    "status": 422,
+    "resposta": {
+      "erro": "entrada_invalida",
+      "mensagem": "Dados de entrada inválidos — corpo: o campo 'texto' é obrigatório quando tipo = 'resumo'",
+      "dica": "Confira os campos e tipos na documentação em /docs.",
+      "detalhes": [
+        {
+          "campo": "",
+          "problema": "o campo 'texto' é obrigatório quando tipo = 'resumo'"
+        }
+      ],
+      "detail": "Dados de entrada inválidos — corpo: o campo 'texto' é obrigatório quando tipo = 'resumo'"
+    }
+  },
+  {
+    "caso": "erro 413 texto longo",
+    "requisicao": {
+      "tipo": "resumo",
+      "texto": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra "
+    },
+    "status": 413,
+    "resposta": {
+      "erro": "texto_muito_longo",
+      "mensagem": "O texto tem 7999 caracteres; o limite é 6000.",
+      "dica": "Divida o texto em partes menores (ex.: os trechos de /corpus) e envie uma por vez.",
+      "detalhes": {
+        "caracteres": 7999,
+        "limite": 6000
+      },
+      "detail": "O texto tem 7999 caracteres; o limite é 6000."
+    }
+  },
+  {
+    "caso": "erro 503 modelo não carregado",
+    "requisicao": {
+      "tipo": "sentimento",
+      "texto": "teste com o modelo desligado"
+    },
+    "status": 503,
+    "cabecalho_retry_after": "30",
+    "resposta": {
+      "erro": "modelo_indisponivel",
+      "mensagem": "O modelo Qwen/Qwen2.5-1.5B-Instruct não foi carregado. Use POST /llm/carregar ou inicie a API com PETVERDE_LLM_CARREGAR=1.",
+      "dica": "Acompanhe GET /llm/status; quando o estado for 'pronto', repita a requisição.",
+      "detalhes": {
+        "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "estado": "nao_carregado",
+        "dispositivo": null,
+        "tempo_carregamento_s": null,
+        "memoria_gpu_mb": null,
+        "timeout_s": 3.0,
+        "ocupado": false,
+        "erro": null
+      },
+      "detail": "O modelo Qwen/Qwen2.5-1.5B-Instruct não foi carregado. Use POST /llm/carregar ou inicie a API com PETVERDE_LLM_CARREGAR=1."
+    }
+  },
+  {
+    "caso": "erro 503 modelo carregando",
+    "requisicao": {
+      "tipo": "sentimento",
+      "texto": "teste com o modelo desligado"
+    },
+    "status": 503,
+    "resposta": {
+      "erro": "modelo_indisponivel",
+      "mensagem": "O modelo Qwen/Qwen2.5-1.5B-Instruct ainda está carregando. Na primeira execução os pesos são baixados; aguarde e tente de novo.",
+      "dica": "Acompanhe GET /llm/status; quando o estado for 'pronto', repita a requisição.",
+      "detalhes": {
+        "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "estado": "carregando",
+        "dispositivo": null,
+        "tempo_carregamento_s": null,
+        "memoria_gpu_mb": null,
+        "timeout_s": 3.0,
+        "ocupado": false,
+        "erro": null
+      },
+      "detail": "O modelo Qwen/Qwen2.5-1.5B-Instruct ainda está carregando. Na primeira execução os pesos são baixados; aguarde e tente de novo."
+    }
+  },
+  {
+    "caso": "erro 504 tempo esgotado (timeout de 3 s)",
+    "requisicao": {
+      "tipo": "relatorio",
+      "max_novos_tokens": 1024
+    },
+    "status": 504,
+    "resposta": {
+      "erro": "tempo_esgotado",
+      "mensagem": "A geração passou de 3 s.",
+      "dica": "Envie um texto menor, reduza max_novos_tokens ou aumente PETVERDE_LLM_TIMEOUT.",
+      "detalhes": null,
+      "detail": "A geração passou de 3 s."
+    }
+  }
+]
