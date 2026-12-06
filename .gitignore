@@ -11,3 +11,7 @@ Data/Processed/produtos_enviados_api.csv
 venv/
 __pycache__/
 *.pyc
+
+venv/
+__pycache__/
+*.pyc
